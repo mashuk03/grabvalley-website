@@ -1,0 +1,132 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { suppliers, categories } from "../data/suppliers.js";
+---
+<BaseLayout title="Request a Quote — Garb Valley" description="Submit a request for quote and get matched with vetted apparel manufacturers.">
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow">Request a quote</p>
+      <h1>Tell us about your project</h1>
+      <p class="lead">Share a few details and our sourcing team will match you with manufacturers and return quotes, typically within 48 hours.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container form-wrap">
+      <!--
+        Form posts to a backend of your choice. Two easy no-server options:
+        1. Formspree: set action to https://formspree.io/f/XXXXXXX
+        2. Cloudflare Pages + Web3Forms: set action to https://api.web3forms.com/submit
+           and add a hidden "access_key" field.
+        Until configured, submissions are captured client-side and shown as confirmation.
+      -->
+      <form id="rfq-form" class="rfq-form" novalidate>
+        <div class="grid-2">
+          <label>Full name<span aria-hidden="true">*</span>
+            <input type="text" name="name" required autocomplete="name" />
+          </label>
+          <label>Company
+            <input type="text" name="company" autocomplete="organization" />
+          </label>
+        </div>
+        <div class="grid-2">
+          <label>Work email<span aria-hidden="true">*</span>
+            <input type="email" name="email" required autocomplete="email" />
+          </label>
+          <label>Country
+            <input type="text" name="country" autocomplete="country-name" />
+          </label>
+        </div>
+        <div class="grid-2">
+          <label>Product category
+            <select name="category">
+              <option value="">Select a category</option>
+              {categories.map((c) => <option value={c}>{c}</option>)}
+            </select>
+          </label>
+          <label>Preferred supplier
+            <select name="supplier" id="supplier-select">
+              <option value="">No preference</option>
+              {suppliers.map((s) => <option value={s.id}>{s.name}</option>)}
+            </select>
+          </label>
+        </div>
+        <div class="grid-2">
+          <label>Estimated quantity
+            <input type="number" name="quantity" min="1" placeholder="e.g. 1000" />
+          </label>
+          <label>Target ship date
+            <input type="date" name="shipDate" />
+          </label>
+        </div>
+        <label>Project details<span aria-hidden="true">*</span>
+          <textarea name="details" rows="5" required placeholder="Describe your product, materials, colors, sizing, and any compliance needs."></textarea>
+        </label>
+        <button type="submit" class="btn btn-primary">Submit request</button>
+        <p class="form-note">By submitting, you agree to be contacted about your sourcing request. We never share your details with third parties without consent.</p>
+      </form>
+
+      <div id="rfq-success" class="success-card" hidden>
+        <h2>Thanks — your request is in.</h2>
+        <p>Our sourcing team will review your brief and follow up by email, typically within 48 hours.</p>
+        <a href="/suppliers" class="btn btn-ghost">Browse suppliers while you wait</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head { background: var(--bg-alt); border-bottom: 1px solid var(--line); padding: 3rem 0; }
+  .form-wrap { max-width: 760px; }
+  .rfq-form { display: flex; flex-direction: column; gap: 1.1rem; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+  label { display: flex; flex-direction: column; gap: 0.4rem; font-weight: 600; font-size: 0.9rem; }
+  label span { color: var(--accent); margin-left: 0.15rem; }
+  input, select, textarea {
+    font: inherit; padding: 0.7rem 0.85rem; border: 1px solid var(--line);
+    border-radius: 8px; background: #fff; color: var(--ink); width: 100%;
+  }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+  textarea { resize: vertical; }
+  button[type="submit"] { align-self: flex-start; margin-top: 0.5rem; border: none; }
+  .form-note { font-size: 0.82rem; color: var(--muted); margin: 0.25rem 0 0; }
+  .success-card { text-align: center; background: var(--accent-soft); border-radius: var(--radius); padding: 2.5rem; }
+  .success-card h2 { color: var(--accent-dark); }
+  input:invalid.touched, textarea:invalid.touched { border-color: #c0392b; }
+  @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  // Pre-select a supplier if arriving from a "Request Quote" link (?supplier=id)
+  const params = new URLSearchParams(window.location.search);
+  const preselect = params.get("supplier");
+  const supplierSelect = document.getElementById("supplier-select");
+  if (preselect && supplierSelect) {
+    const opt = Array.from(supplierSelect.options).find((o) => o.value === preselect);
+    if (opt) supplierSelect.value = preselect;
+  }
+
+  const form = document.getElementById("rfq-form");
+  const success = document.getElementById("rfq-success");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    // Mark fields touched for validation styling
+    form.querySelectorAll("input, textarea, select").forEach((el) => el.classList.add("touched"));
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    // TODO: replace with your form backend endpoint (Formspree, Web3Forms, etc.)
+    // Example:
+    // const res = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+    // For now, capture locally and confirm.
+    const data = Object.fromEntries(new FormData(form).entries());
+    console.log("RFQ submission:", data);
+
+    form.hidden = true;
+    success.hidden = false;
+    success.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+</script>

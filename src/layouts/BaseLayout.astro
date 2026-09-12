@@ -1,0 +1,166 @@
+---
+const { title = "Garb Valley", description = "B2B apparel sourcing platform connecting buyers with vetted manufacturers worldwide." } = Astro.props;
+const path = Astro.url.pathname;
+const nav = [
+  { href: "/", label: "Home" },
+  { href: "/suppliers", label: "Suppliers" },
+  { href: "/capabilities", label: "Capabilities" },
+  { href: "/how-it-works", label: "How It Works" },
+  { href: "/rfq", label: "Request a Quote" },
+  { href: "/contact", label: "Contact" },
+];
+const isActive = (href) => (href === "/" ? path === "/" : path.startsWith(href));
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="brand" aria-label="Garb Valley home">
+          <span class="brand-mark">GV</span>
+          <span class="brand-name">Garb Valley</span>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          {nav.map((item) => (
+            <a href={item.href} class:list={["nav-link", { active: isActive(item.href) }]}>
+              {item.label}
+            </a>
+          ))}
+        </nav>
+        <a href="/rfq" class="btn btn-primary header-cta">Start Sourcing</a>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <span class="brand-mark">GV</span>
+          <p>Garb Valley connects apparel buyers with vetted manufacturers across the globe.</p>
+        </div>
+        <div>
+          <h4>Platform</h4>
+          <a href="/suppliers">Supplier Directory</a>
+          <a href="/capabilities">Capabilities</a>
+          <a href="/how-it-works">How It Works</a>
+        </div>
+        <div>
+          <h4>Get Started</h4>
+          <a href="/rfq">Request a Quote</a>
+          <a href="/contact">Contact Sales</a>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <a href="mailto:sourcing@garbvalley.com">sourcing@garbvalley.com</a>
+          <p>www.garbvalley.com</p>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <p>&copy; {new Date().getFullYear()} Garb Valley. All rights reserved.</p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --bg: #ffffff;
+    --bg-alt: #f6f5f2;
+    --ink: #1c1b19;
+    --muted: #6b675f;
+    --line: #e4e1da;
+    --accent: #3a5a40;
+    --accent-dark: #2b4430;
+    --accent-soft: #dfe7e1;
+    --radius: 12px;
+    --maxw: 1140px;
+    --font: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--font);
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { line-height: 1.2; margin: 0 0 0.5em; font-weight: 700; }
+  h1 { font-size: clamp(2rem, 5vw, 3.25rem); letter-spacing: -0.02em; }
+  h2 { font-size: clamp(1.5rem, 3vw, 2.25rem); letter-spacing: -0.01em; }
+  p { margin: 0 0 1rem; }
+  a { color: inherit; text-decoration: none; }
+  .container { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 1.5rem; }
+
+  .btn {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: var(--accent-dark); }
+  .btn-ghost { background: transparent; color: var(--accent); border-color: var(--accent); }
+  .btn-ghost:hover { background: var(--accent-soft); }
+
+  /* Header */
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .header-inner { display: flex; align-items: center; gap: 1.5rem; padding-top: 0.85rem; padding-bottom: 0.85rem; }
+  .brand { display: flex; align-items: center; gap: 0.6rem; font-weight: 700; }
+  .brand-mark {
+    display: inline-grid; place-items: center;
+    width: 38px; height: 38px; border-radius: 10px;
+    background: var(--accent); color: #fff; font-size: 0.95rem; letter-spacing: 0.02em;
+  }
+  .brand-name { font-size: 1.15rem; letter-spacing: -0.01em; }
+  .site-nav { display: flex; gap: 1.25rem; margin-left: auto; flex-wrap: wrap; }
+  .nav-link { color: var(--muted); font-weight: 500; font-size: 0.95rem; padding: 0.25rem 0; border-bottom: 2px solid transparent; }
+  .nav-link:hover, .nav-link.active { color: var(--ink); border-bottom-color: var(--accent); }
+  .header-cta { padding: 0.55rem 1.1rem; }
+
+  /* Footer */
+  .site-footer { background: var(--bg-alt); border-top: 1px solid var(--line); margin-top: 4rem; padding: 3rem 0 1.5rem; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.4fr; gap: 2rem; }
+  .footer-grid h4 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  .footer-grid a, .footer-grid p { display: block; color: var(--muted); font-size: 0.95rem; margin: 0 0 0.4rem; }
+  .footer-grid a:hover { color: var(--accent); }
+  .footer-brand p { margin-top: 0.75rem; max-width: 32ch; }
+  .footer-bottom { border-top: 1px solid var(--line); margin-top: 2rem; padding-top: 1.25rem; }
+  .footer-bottom p { color: var(--muted); font-size: 0.85rem; margin: 0; }
+
+  /* Shared section helpers */
+  .section { padding: 4rem 0; }
+  .section-alt { background: var(--bg-alt); }
+  .eyebrow { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8rem; font-weight: 700; color: var(--accent); margin-bottom: 0.75rem; }
+  .lead { font-size: 1.15rem; color: var(--muted); max-width: 60ch; }
+
+  @media (max-width: 860px) {
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .header-cta { display: none; }
+    .site-nav { gap: 0.9rem; }
+  }
+  @media (max-width: 560px) {
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+</style>

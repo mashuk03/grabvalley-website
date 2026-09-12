@@ -1,0 +1,86 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SupplierCard from "../components/SupplierCard.astro";
+import { suppliers, regions, categories } from "../data/suppliers.js";
+---
+<BaseLayout title="Supplier Directory — Garb Valley" description="Browse Garb Valley's directory of vetted apparel manufacturers by region, category, and capability.">
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow">Supplier directory</p>
+      <h1>Vetted manufacturers, ready to quote</h1>
+      <p class="lead">Filter our network by region and product category to find partners that match your production needs.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="filters" role="group" aria-label="Filter suppliers">
+        <label>
+          <span>Region</span>
+          <select id="filter-region">
+            <option value="">All regions</option>
+            {regions.map((r) => <option value={r}>{r}</option>)}
+          </select>
+        </label>
+        <label>
+          <span>Category</span>
+          <select id="filter-category">
+            <option value="">All categories</option>
+            {categories.map((c) => <option value={c}>{c}</option>)}
+          </select>
+        </label>
+        <p class="result-count" id="result-count"></p>
+      </div>
+
+      <div class="cards-grid" id="supplier-grid">
+        {suppliers.map((s) => (
+          <div class="supplier-item" data-region={s.region} data-categories={s.categories.join("|")}>
+            <SupplierCard supplier={s} />
+          </div>
+        ))}
+      </div>
+      <p class="empty-state" id="empty-state" hidden>No suppliers match your filters yet. Try broadening your selection.</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head { background: var(--bg-alt); border-bottom: 1px solid var(--line); padding: 3rem 0; }
+  .filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1.25rem; margin-bottom: 2rem; }
+  .filters label { display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+  .filters select {
+    font: inherit; padding: 0.6rem 0.75rem; border: 1px solid var(--line);
+    border-radius: 8px; background: #fff; min-width: 200px; color: var(--ink);
+  }
+  .result-count { margin: 0 0 0.6rem auto; color: var(--muted); font-size: 0.9rem; }
+  .cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .empty-state { text-align: center; color: var(--muted); padding: 3rem 0; }
+  @media (max-width: 860px) { .cards-grid { grid-template-columns: 1fr; } .result-count { margin-left: 0; } }
+</style>
+
+<script>
+  const regionSel = document.getElementById("filter-region");
+  const categorySel = document.getElementById("filter-category");
+  const items = Array.from(document.querySelectorAll(".supplier-item"));
+  const count = document.getElementById("result-count");
+  const empty = document.getElementById("empty-state");
+
+  function applyFilters() {
+    const region = regionSel.value;
+    const category = categorySel.value;
+    let visible = 0;
+    items.forEach((item) => {
+      const matchRegion = !region || item.dataset.region === region;
+      const matchCategory = !category || item.dataset.categories.split("|").includes(category);
+      const show = matchRegion && matchCategory;
+      item.hidden = !show;
+      if (show) visible++;
+    });
+    count.textContent = `${visible} supplier${visible === 1 ? "" : "s"}`;
+    empty.hidden = visible !== 0;
+  }
+
+  regionSel.addEventListener("change", applyFilters);
+  categorySel.addEventListener("change", applyFilters);
+  applyFilters();
+</script>

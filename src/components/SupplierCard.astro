@@ -1,0 +1,45 @@
+---
+const { supplier } = Astro.props;
+---
+<article class="supplier-card">
+  <div class="sc-head">
+    <h3>{supplier.name}</h3>
+    <span class="sc-region">{supplier.country}</span>
+  </div>
+  <p class="sc-summary">{supplier.summary}</p>
+  <ul class="sc-meta">
+    <li><span>MOQ</span><strong>{supplier.minOrder.toLocaleString()} units</strong></li>
+    <li><span>Lead time</span><strong>{supplier.leadTimeDays} days</strong></li>
+    <li><span>Capacity</span><strong>{supplier.monthlyCapacity.toLocaleString()}/mo</strong></li>
+  </ul>
+  <div class="sc-tags">
+    {supplier.categories.slice(0, 3).map((c) => <span class="tag">{c}</span>)}
+  </div>
+  <div class="sc-certs">
+    {supplier.certifications.map((c) => <span class="cert">{c}</span>)}
+  </div>
+  <a href={`/rfq?supplier=${supplier.id}`} class="btn btn-ghost sc-cta">Request Quote</a>
+</article>
+
+<style>
+  .supplier-card {
+    display: flex; flex-direction: column;
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 1.5rem; height: 100%;
+    transition: box-shadow 0.18s ease, transform 0.18s ease, border-color 0.18s ease;
+  }
+  .supplier-card:hover { box-shadow: 0 12px 30px rgba(28,27,25,0.08); transform: translateY(-3px); border-color: var(--accent-soft); }
+  .sc-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; }
+  .sc-head h3 { font-size: 1.15rem; margin: 0; }
+  .sc-region { font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
+  .sc-summary { font-size: 0.92rem; color: var(--muted); margin: 0.75rem 0 1rem; }
+  .sc-meta { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; padding: 0; margin: 0 0 1rem; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 0.85rem 0; }
+  .sc-meta li { display: flex; flex-direction: column; }
+  .sc-meta span { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+  .sc-meta strong { font-size: 0.9rem; }
+  .sc-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.6rem; }
+  .tag { font-size: 0.78rem; background: var(--accent-soft); color: var(--accent-dark); padding: 0.2rem 0.6rem; border-radius: 999px; }
+  .sc-certs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.25rem; }
+  .cert { font-size: 0.72rem; color: var(--muted); border: 1px solid var(--line); padding: 0.15rem 0.55rem; border-radius: 6px; }
+  .sc-cta { margin-top: auto; text-align: center; }
+</style>

@@ -1,0 +1,54 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+<BaseLayout title="Contact — Garb Valley" description="Get in touch with the Garb Valley sourcing team.">
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow">Contact</p>
+      <h1>Talk to our sourcing team</h1>
+      <p class="lead">Questions about the platform, a specific supplier, or a project already in motion? We're here to help.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container contact-grid">
+      <div class="contact-cards">
+        <div class="contact-card">
+          <h3>Sourcing enquiries</h3>
+          <a href="mailto:sourcing@garbvalley.com">sourcing@garbvalley.com</a>
+          <p>Best for RFQs, supplier matching, and production questions.</p>
+        </div>
+        <div class="contact-card">
+          <h3>Partnerships</h3>
+          <a href="mailto:partners@garbvalley.com">partners@garbvalley.com</a>
+          <p>For manufacturers who want to join the Garb Valley network.</p>
+        </div>
+        <div class="contact-card">
+          <h3>General</h3>
+          <a href="mailto:hello@garbvalley.com">hello@garbvalley.com</a>
+          <p>Everything else. We aim to reply within one business day.</p>
+        </div>
+      </div>
+
+      <div class="contact-panel">
+        <h2>Prefer to send a brief?</h2>
+        <p>The fastest way to get quotes is to submit a request for quote. It only takes a few minutes.</p>
+        <a href="/rfq" class="btn btn-primary">Request a Quote</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head { background: var(--bg-alt); border-bottom: 1px solid var(--line); padding: 3rem 0; }
+  .contact-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem; align-items: start; }
+  .contact-cards { display: grid; gap: 1rem; }
+  .contact-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; }
+  .contact-card h3 { margin: 0 0 0.35rem; font-size: 1.05rem; }
+  .contact-card a { color: var(--accent); font-weight: 600; }
+  .contact-card p { color: var(--muted); margin: 0.5rem 0 0; font-size: 0.92rem; }
+  .contact-panel { background: var(--accent-soft); border-radius: var(--radius); padding: 2rem; }
+  .contact-panel h2 { color: var(--accent-dark); }
+  .contact-panel p { color: var(--accent-dark); }
+  @media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }
+</style>

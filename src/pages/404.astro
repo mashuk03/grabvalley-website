@@ -1,0 +1,22 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+<BaseLayout title="Page not found — Garb Valley">
+  <section class="section notfound">
+    <div class="container">
+      <p class="eyebrow">404</p>
+      <h1>We couldn't find that page</h1>
+      <p class="lead">The page you're looking for may have moved. Let's get you back on track.</p>
+      <div class="nf-actions">
+        <a href="/" class="btn btn-primary">Back to home</a>
+        <a href="/suppliers" class="btn btn-ghost">Browse suppliers</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .notfound { padding: 5rem 0; text-align: center; }
+  .notfound .lead { margin: 0 auto 1.5rem; }
+  .nf-actions { display: flex; gap: 0.85rem; justify-content: center; flex-wrap: wrap; }
+</style>

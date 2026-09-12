@@ -1,0 +1,83 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const steps = [
+  { n: "01", t: "Submit your brief", d: "Complete a short RFQ with your product type, quantities, target price, materials, and timeline. No account required to start." },
+  { n: "02", t: "Get matched", d: "Our sourcing team reviews your brief and shortlists vetted manufacturers that fit your category, MOQ, and compliance requirements." },
+  { n: "03", t: "Compare quotes", d: "Receive itemized quotes from multiple factories within 48 hours on average, so you can compare pricing, lead times, and terms side by side." },
+  { n: "04", t: "Sample & approve", d: "Request pre-production samples, refine specs, and confirm quality before committing to a bulk order." },
+  { n: "05", t: "Produce with confidence", d: "Move into production with a partner you trust. We stay available to help coordinate throughout the run." },
+];
+const faqs = [
+  { q: "Is there a cost to submit an RFQ?", a: "No. Submitting a request and receiving quotes is free. You only pay your chosen manufacturer for the goods you order." },
+  { q: "What minimum order quantities can you support?", a: "MOQs vary by factory, starting from around 250 units for some knitwear partners up to larger volumes for high-capacity mills." },
+  { q: "Are the manufacturers vetted?", a: "Yes. Every partner in our directory is screened for compliance certifications, production capacity, and quality standards before listing." },
+  { q: "Which regions do you cover?", a: "Our current network spans Europe, Asia, and the Americas, with partners across knitwear, wovens, denim, activewear, and outerwear." },
+];
+---
+<BaseLayout title="How It Works — Garb Valley" description="Learn how Garb Valley connects apparel buyers with vetted manufacturers, from brief to production.">
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow">How it works</p>
+      <h1>Sourcing made straightforward</h1>
+      <p class="lead">A clear, guided path from your first brief to confident production, backed by a hands-on sourcing team.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <ol class="timeline">
+        {steps.map((s) => (
+          <li class="tl-item">
+            <span class="tl-n">{s.n}</span>
+            <div>
+              <h3>{s.t}</h3>
+              <p>{s.d}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <h2>Frequently asked questions</h2>
+      <div class="faqs">
+        {faqs.map((f) => (
+          <details class="faq">
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section cta-band">
+    <div class="container cta-inner">
+      <h2>Start your first request</h2>
+      <p>It takes a few minutes to submit and there's no cost to get quotes.</p>
+      <a href="/rfq" class="btn btn-primary">Request a Quote</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head { background: var(--bg-alt); border-bottom: 1px solid var(--line); padding: 3rem 0; }
+  .timeline { list-style: none; padding: 0; margin: 0; max-width: 760px; }
+  .tl-item { display: flex; gap: 1.25rem; padding: 1.25rem 0; border-bottom: 1px solid var(--line); }
+  .tl-item:last-child { border-bottom: none; }
+  .tl-n { display: inline-grid; place-items: center; min-width: 46px; height: 46px; border-radius: 12px; background: var(--accent-soft); color: var(--accent-dark); font-weight: 700; }
+  .tl-item h3 { margin: 0 0 0.35rem; font-size: 1.15rem; }
+  .tl-item p { margin: 0; color: var(--muted); }
+  .faqs { max-width: 760px; }
+  .faq { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.25rem; margin-bottom: 0.75rem; }
+  .faq summary { cursor: pointer; font-weight: 600; }
+  .faq p { color: var(--muted); margin: 0.75rem 0 0; }
+  .cta-band { background: var(--accent); color: #fff; }
+  .cta-inner { text-align: center; }
+  .cta-inner h2 { color: #fff; }
+  .cta-inner p { color: rgba(255,255,255,0.85); max-width: 48ch; margin: 0 auto 1.5rem; }
+  .cta-band .btn-primary { background: #fff; color: var(--accent-dark); }
+</style>

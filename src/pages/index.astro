@@ -1,0 +1,128 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SupplierCard from "../components/SupplierCard.astro";
+import { suppliers, regions, categories } from "../data/suppliers.js";
+
+const featured = suppliers.slice(0, 3);
+const stats = [
+  { value: `${suppliers.length}+`, label: "Vetted manufacturers" },
+  { value: `${regions.length}`, label: "Sourcing regions" },
+  { value: `${categories.length}+`, label: "Product categories" },
+  { value: "48h", label: "Avg. quote turnaround" },
+];
+const steps = [
+  { n: "01", t: "Tell us what you need", d: "Share your product specs, target quantities, and timelines through a simple RFQ." },
+  { n: "02", t: "We match vetted factories", d: "Our team pairs you with manufacturers that fit your category, MOQ, and compliance needs." },
+  { n: "03", t: "Compare quotes & sample", d: "Receive competitive quotes, request samples, and choose the right partner with confidence." },
+];
+---
+<BaseLayout title="Garb Valley — Apparel Sourcing, Simplified">
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">B2B Apparel Sourcing</p>
+        <h1>Source apparel from vetted manufacturers, without the guesswork.</h1>
+        <p class="lead">Garb Valley connects buyers and brands with pre-screened factories worldwide. Submit one request, compare real quotes, and produce with confidence.</p>
+        <div class="hero-actions">
+          <a href="/rfq" class="btn btn-primary">Request a Quote</a>
+          <a href="/suppliers" class="btn btn-ghost">Browse Suppliers</a>
+        </div>
+      </div>
+      <div class="hero-panel" aria-hidden="true">
+        <div class="panel-row"><span>Knitwear · Portugal</span><em>MOQ 300</em></div>
+        <div class="panel-row"><span>Denim · Bangladesh</span><em>MOQ 1,000</em></div>
+        <div class="panel-row"><span>Activewear · Turkey</span><em>MOQ 500</em></div>
+        <div class="panel-row"><span>Outerwear · China</span><em>MOQ 800</em></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container stats-grid">
+      {stats.map((s) => (
+        <div class="stat">
+          <span class="stat-value">{s.value}</span>
+          <span class="stat-label">{s.label}</span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <p class="eyebrow">How it works</p>
+      <h2>From brief to production in three steps</h2>
+      <div class="steps-grid">
+        {steps.map((s) => (
+          <div class="step">
+            <span class="step-n">{s.n}</span>
+            <h3>{s.t}</h3>
+            <p>{s.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Featured partners</p>
+          <h2>A snapshot of our network</h2>
+        </div>
+        <a href="/suppliers" class="btn btn-ghost">View all suppliers</a>
+      </div>
+      <div class="cards-grid">
+        {featured.map((s) => <SupplierCard supplier={s} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section cta-band">
+    <div class="container cta-inner">
+      <h2>Ready to source smarter?</h2>
+      <p>Submit a request and get matched with the right manufacturers in days, not months.</p>
+      <a href="/rfq" class="btn btn-primary">Start Sourcing</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero { background: linear-gradient(160deg, #f6f5f2 0%, #eef2ee 100%); border-bottom: 1px solid var(--line); }
+  .hero-inner { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 3rem; align-items: center; padding: 4.5rem 1.5rem; }
+  .hero-actions { display: flex; gap: 0.85rem; margin-top: 1.5rem; flex-wrap: wrap; }
+  .hero-panel { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; box-shadow: 0 20px 40px rgba(28,27,25,0.06); }
+  .panel-row { display: flex; justify-content: space-between; align-items: center; padding: 0.85rem 0.75rem; border-radius: 8px; }
+  .panel-row:nth-child(odd) { background: var(--bg-alt); }
+  .panel-row span { font-weight: 600; font-size: 0.9rem; }
+  .panel-row em { font-style: normal; color: var(--muted); font-size: 0.85rem; }
+
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; text-align: center; }
+  .stat { display: flex; flex-direction: column; gap: 0.25rem; }
+  .stat-value { font-size: 2.25rem; font-weight: 700; color: var(--accent); }
+  .stat-label { color: var(--muted); font-size: 0.95rem; }
+
+  .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2rem; }
+  .step { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.75rem; }
+  .step-n { font-size: 0.9rem; font-weight: 700; color: var(--accent); }
+  .step h3 { margin: 0.5rem 0; font-size: 1.15rem; }
+  .step p { color: var(--muted); margin: 0; font-size: 0.95rem; }
+
+  .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-bottom: 2rem; }
+  .cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+
+  .cta-band { background: var(--accent); color: #fff; }
+  .cta-inner { text-align: center; }
+  .cta-inner h2 { color: #fff; }
+  .cta-inner p { color: rgba(255,255,255,0.85); max-width: 48ch; margin: 0 auto 1.5rem; }
+  .cta-band .btn-primary { background: #fff; color: var(--accent-dark); }
+  .cta-band .btn-primary:hover { background: #f0f0f0; }
+
+  @media (max-width: 860px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .steps-grid, .cards-grid { grid-template-columns: 1fr; }
+    .section-head { flex-direction: column; align-items: flex-start; }
+  }
+</style>

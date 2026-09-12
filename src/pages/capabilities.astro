@@ -1,0 +1,87 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { suppliers } from "../data/suppliers.js";
+
+const allCapabilities = [...new Set(suppliers.flatMap((s) => s.capabilities))].sort();
+const allMaterials = [...new Set(suppliers.flatMap((s) => s.materials))].sort();
+
+const capabilityGroups = [
+  {
+    title: "Manufacturing",
+    items: ["Cut & Sew", "Seamless Knitting", "Bonding & Welding", "Custom Dyeing", "Washing & Finishing"],
+  },
+  {
+    title: "Decoration & Finishing",
+    items: ["Embroidery", "Screen Printing", "Sublimation Printing", "Laser Detailing", "Hand Finishing"],
+  },
+  {
+    title: "Compliance & Quality",
+    items: ["GOTS certified", "OEKO-TEX", "WRAP", "BSCI / Sedex audits", "GRS recycled content"],
+  },
+];
+---
+<BaseLayout title="Capabilities — Garb Valley" description="Explore the manufacturing capabilities, materials, and compliance standards available across the Garb Valley network.">
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow">Capabilities</p>
+      <h1>What our network can produce</h1>
+      <p class="lead">From cut & sew to technical finishing, our manufacturers cover the full spectrum of apparel production and compliance.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cap-grid">
+        {capabilityGroups.map((g) => (
+          <div class="cap-card">
+            <h3>{g.title}</h3>
+            <ul>
+              {g.items.map((i) => <li>{i}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <h2>Available across the network</h2>
+      <div class="pill-block">
+        <h4>Processes</h4>
+        <div class="pills">{allCapabilities.map((c) => <span class="pill">{c}</span>)}</div>
+      </div>
+      <div class="pill-block">
+        <h4>Materials</h4>
+        <div class="pills">{allMaterials.map((m) => <span class="pill">{m}</span>)}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cta-band">
+    <div class="container cta-inner">
+      <h2>Need a specific capability?</h2>
+      <p>Tell us your requirements and we'll match you with factories equipped to deliver.</p>
+      <a href="/rfq" class="btn btn-primary">Request a Quote</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head { background: var(--bg-alt); border-bottom: 1px solid var(--line); padding: 3rem 0; }
+  .cap-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .cap-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.75rem; }
+  .cap-card h3 { font-size: 1.15rem; }
+  .cap-card ul { margin: 0; padding-left: 1.1rem; color: var(--muted); }
+  .cap-card li { margin-bottom: 0.4rem; }
+  .pill-block { margin-top: 1.5rem; }
+  .pill-block h4 { text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.8rem; color: var(--muted); }
+  .pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .pill { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 0.4rem 0.9rem; font-size: 0.9rem; }
+  .cta-band { background: var(--accent); color: #fff; }
+  .cta-inner { text-align: center; }
+  .cta-inner h2 { color: #fff; }
+  .cta-inner p { color: rgba(255,255,255,0.85); max-width: 48ch; margin: 0 auto 1.5rem; }
+  .cta-band .btn-primary { background: #fff; color: var(--accent-dark); }
+  @media (max-width: 860px) { .cap-grid { grid-template-columns: 1fr; } }
+</style>
