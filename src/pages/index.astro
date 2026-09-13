@@ -28,11 +28,8 @@ const steps = [
           <a href="/suppliers" class="btn btn-ghost">Browse Suppliers</a>
         </div>
       </div>
-      <div class="hero-panel" aria-hidden="true">
-        <div class="panel-row"><span>Knitwear · Portugal</span><em>MOQ 300</em></div>
-        <div class="panel-row"><span>Denim · Bangladesh</span><em>MOQ 1,000</em></div>
-        <div class="panel-row"><span>Activewear · Turkey</span><em>MOQ 500</em></div>
-        <div class="panel-row"><span>Outerwear · China</span><em>MOQ 800</em></div>
+      <div class="hero-media">
+        <img src="/images/image1.jpeg" alt="Apparel manufacturing and sourcing" class="hero-img" width="520" height="440" loading="eager" />
       </div>
     </div>
   </section>
@@ -79,7 +76,26 @@ const steps = [
     </div>
   </section>
 
-  <section class="section cta-band">
+  <section class="section section-alt">
+    <div class="container">
+      <p class="eyebrow">Inside the network</p>
+      <h2>From fabric to finished garment</h2>
+      <div class="gallery">
+        <figure class="gallery-item gallery-lg">
+          <img src="/images/image2.jpg" alt="Apparel production floor" width="700" height="500" loading="lazy" />
+        </figure>
+        <figure class="gallery-item">
+          <img src="/images/image3.jpg" alt="Garment quality inspection" width="340" height="240" loading="lazy" />
+        </figure>
+        <figure class="gallery-item">
+          <img src="/images/image4.jpg" alt="Fabric and materials sourcing" width="340" height="240" loading="lazy" />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cta-band"
+    style={`background-image: linear-gradient(rgba(43,68,48,0.82), rgba(43,68,48,0.88)), url('/images/image5.jpeg'); background-size: cover; background-position: center;`}>
     <div class="container cta-inner">
       <h2>Ready to source smarter?</h2>
       <p>Submit a request and get matched with the right manufacturers in days, not months.</p>
@@ -92,11 +108,13 @@ const steps = [
   .hero { background: linear-gradient(160deg, #f6f5f2 0%, #eef2ee 100%); border-bottom: 1px solid var(--line); }
   .hero-inner { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 3rem; align-items: center; padding: 4.5rem 1.5rem; }
   .hero-actions { display: flex; gap: 0.85rem; margin-top: 1.5rem; flex-wrap: wrap; }
-  .hero-panel { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; box-shadow: 0 20px 40px rgba(28,27,25,0.06); }
-  .panel-row { display: flex; justify-content: space-between; align-items: center; padding: 0.85rem 0.75rem; border-radius: 8px; }
-  .panel-row:nth-child(odd) { background: var(--bg-alt); }
-  .panel-row span { font-weight: 600; font-size: 0.9rem; }
-  .panel-row em { font-style: normal; color: var(--muted); font-size: 0.85rem; }
+  .hero-media { border-radius: var(--radius); overflow: hidden; box-shadow: 0 20px 40px rgba(28,27,25,0.10); }
+  .hero-img { display: block; width: 100%; height: 100%; max-height: 440px; object-fit: cover; }
+
+  .gallery { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+  .gallery-item { margin: 0; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
+  .gallery-item img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .gallery-lg { grid-row: 1 / span 2; min-height: 320px; }
 
   .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; text-align: center; }
   .stat { display: flex; flex-direction: column; gap: 0.25rem; }
@@ -124,5 +142,8 @@ const steps = [
     .stats-grid { grid-template-columns: repeat(2, 1fr); }
     .steps-grid, .cards-grid { grid-template-columns: 1fr; }
     .section-head { flex-direction: column; align-items: flex-start; }
+    .gallery { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .gallery-lg { grid-row: auto; grid-column: 1 / span 2; }
+    .gallery-item img { min-height: 180px; }
   }
 </style>
