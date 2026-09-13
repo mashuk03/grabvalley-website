@@ -35,7 +35,14 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 </BaseLayout>
 
 <style>
-  .page-head { background: var(--bg-alt); border-bottom: 1px solid var(--line); padding: 3rem 0; }
+  .page-head {
+    background-image: linear-gradient(rgba(17,29,54,0.78), rgba(17,29,54,0.85)), url('/images/image5.jpeg');
+    background-size: cover; background-position: center;
+    border-bottom: 1px solid var(--line); padding: 4.5rem 0;
+  }
+  .page-head .eyebrow { color: #cdd6ea; }
+  .page-head h1 { color: #fff; }
+  .page-head .lead { color: rgba(255,255,255,0.88); }
   .contact-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem; align-items: start; }
   .contact-cards { display: grid; gap: 1rem; }
   .contact-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; }

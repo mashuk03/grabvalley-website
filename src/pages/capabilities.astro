@@ -68,7 +68,14 @@ const capabilityGroups = [
 </BaseLayout>
 
 <style>
-  .page-head { background: var(--bg-alt); border-bottom: 1px solid var(--line); padding: 3rem 0; }
+  .page-head {
+    background-image: linear-gradient(rgba(17,29,54,0.78), rgba(17,29,54,0.85)), url('/images/image2.jpg');
+    background-size: cover; background-position: center;
+    border-bottom: 1px solid var(--line); padding: 4.5rem 0;
+  }
+  .page-head .eyebrow { color: #cdd6ea; }
+  .page-head h1 { color: #fff; }
+  .page-head .lead { color: rgba(255,255,255,0.88); }
   .cap-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
   .cap-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.75rem; }
   .cap-card h3 { font-size: 1.15rem; }

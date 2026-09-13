@@ -64,7 +64,14 @@ const faqs = [
 </BaseLayout>
 
 <style>
-  .page-head { background: var(--bg-alt); border-bottom: 1px solid var(--line); padding: 3rem 0; }
+  .page-head {
+    background-image: linear-gradient(rgba(17,29,54,0.78), rgba(17,29,54,0.85)), url('/images/image3.jpg');
+    background-size: cover; background-position: center;
+    border-bottom: 1px solid var(--line); padding: 4.5rem 0;
+  }
+  .page-head .eyebrow { color: #cdd6ea; }
+  .page-head h1 { color: #fff; }
+  .page-head .lead { color: rgba(255,255,255,0.88); }
   .timeline { list-style: none; padding: 0; margin: 0; max-width: 760px; }
   .tl-item { display: flex; gap: 1.25rem; padding: 1.25rem 0; border-bottom: 1px solid var(--line); }
   .tl-item:last-child { border-bottom: none; }

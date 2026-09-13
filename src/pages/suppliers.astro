@@ -45,7 +45,14 @@ import { suppliers, regions, categories } from "../data/suppliers.js";
 </BaseLayout>
 
 <style>
-  .page-head { background: var(--bg-alt); border-bottom: 1px solid var(--line); padding: 3rem 0; }
+  .page-head {
+    background-image: linear-gradient(rgba(17,29,54,0.78), rgba(17,29,54,0.85)), url('/images/image1.jpeg');
+    background-size: cover; background-position: center;
+    border-bottom: 1px solid var(--line); padding: 4.5rem 0;
+  }
+  .page-head .eyebrow { color: #cdd6ea; }
+  .page-head h1 { color: #fff; }
+  .page-head .lead { color: rgba(255,255,255,0.88); }
   .filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1.25rem; margin-bottom: 2rem; }
   .filters label { display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.85rem; font-weight: 600; color: var(--muted); }
   .filters select {
