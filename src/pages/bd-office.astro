@@ -1,0 +1,277 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const capabilities = [
+  "Trend-wise suggestion",
+  "Presentation on new products",
+  "Mood board preparation",
+  "Trusted, preferred sourcing partner for global brands",
+  "Premium quality garments to global standards",
+  "Ethical, compliant & sustainable sourcing",
+  "Long-term, trust-based partnerships",
+  "Operational excellence & continuous improvement",
+];
+
+const coreServices = [
+  "Product development & sampling",
+  "Lab support for product development",
+  "Fabric & trim sourcing",
+  "Vendor selection & price engineering",
+  "Production & critical path management",
+  "Inline & final inspection, logistics",
+  "Smooth production & on-time shipment",
+  "Cotton to carton",
+];
+
+const productPortfolio = [
+  { group: "Knitwear", items: "T-Shirts, Polos, Tanks, Hoodies" },
+  { group: "Woven Wear", items: "Shirts, Trousers, Denim, Jackets" },
+  { group: "Sweaters", items: "Pullovers, Cardigans, All Gauges" },
+  { group: "Sportswear", items: "Activewear, Performance, Technical" },
+  { group: "Workwear", items: "Uniforms, Safety & Functional" },
+  { group: "Lingerie", items: "Underwear, Sleepwear, Intimates" },
+];
+
+const whyChooseUs = [
+  "Competitive pricing via optimized sourcing",
+  "Fully compliant, audited factories",
+  "Strong product development & trend alignment",
+  "Transparent, real-time communication",
+  "Strict adherence to delivery timelines",
+  "Ethical & sustainable sourcing",
+];
+
+const operationalStrengths = [
+  "Deep expertise in Bangladesh RMG sector",
+  "Handles both small & bulk production",
+  "Efficient supply chain coordination",
+  "Dedicated QC & merchandising teams",
+  "Robust supply chain management",
+  "Vendor collaboration effectiveness",
+  "Dedicated quality team",
+  "Third-party verification standards",
+  "Comprehensive quality assurance",
+  "Reliable supply chain system",
+  "Cohesive team dynamics",
+  "Commitment to transparency",
+];
+
+const keyClients = [
+  "CONBIPEL", "AWG", "ZARA", "DISHANG (Primark)",
+  "JEEP", "BIEDRONKA", "TBT Brazil", "KAPPA",
+];
+
+const certifications = ["BSCI", "Sedex", "WRAP", "GOTS"];
+
+const team = [
+  { name: "Saiful Islam", role: "Managing Director", phone: "+880 1783 778 396", email: "saiful@trademarksourcing.com" },
+  { name: "Khalid Hossain", role: "Chairman", phone: "+880 1322 950 090", email: "khalid@trademarksourcing.com" },
+  { name: "Hasan Mahmud", role: "Director", phone: "+880 1716 081548", email: "mahmud@trademarksourcing.com" },
+  { name: "Syed Sahdat Husain", role: "Director", phone: "+880 1709 994 574", email: "milton@trademarksourcing.com" },
+  { name: "Md. Morshadul Mozaheed", role: "Director", phone: "+880 1671 819 557", email: "mozaheed@trademarksourcing.com" },
+];
+---
+<BaseLayout
+  title="BD Office — Garb Valley"
+  description="Garb Valley's Bangladesh sourcing operation, Trade Mark Sourcing Ltd., a premium apparel sourcing partner based in Dhaka."
+>
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow">Bangladesh Office</p>
+      <h1>Trade Mark Sourcing Ltd.</h1>
+      <p class="lead">Premium apparel sourcing partner in Dhaka, Bangladesh. Beyond sourcing — we build partnerships.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container two-col">
+      <div>
+        <p class="eyebrow">Company overview</p>
+        <h2>End-to-end sourcing from a world-class apparel hub</h2>
+        <p>Trade Mark Sourcing Ltd. is a results-driven garment buying and sourcing company headquartered in Dhaka, Bangladesh — one of the world's most competitive and compliant apparel hubs.</p>
+        <p>We deliver end-to-end sourcing for global brands, retailers, and importers, with a strong focus on the European market.</p>
+      </div>
+      <div class="panel-soft">
+        <h3>Quality & compliance</h3>
+        <p>Multi-stage quality control with internationally compliant factories, aligned to global buyer protocols.</p>
+        <div class="pills">
+          {certifications.map((c) => <span class="pill">{c}</span>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="two-col">
+        <div>
+          <p class="eyebrow">Our capabilities</p>
+          <h2>What we bring to the table</h2>
+          <ul class="check-list">
+            {capabilities.map((c) => <li>{c}</li>)}
+          </ul>
+        </div>
+        <div>
+          <p class="eyebrow">Core services</p>
+          <h2>From cotton to carton</h2>
+          <ul class="check-list">
+            {coreServices.map((s) => <li>{s}</li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">Product portfolio</p>
+      <h2>A full range of apparel categories</h2>
+      <div class="portfolio-grid">
+        {productPortfolio.map((p) => (
+          <div class="portfolio-card">
+            <h3>{p.group}</h3>
+            <p>{p.items}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container two-col">
+      <div>
+        <p class="eyebrow">Why choose us</p>
+        <h2>A partner you can rely on</h2>
+        <ul class="check-list">
+          {whyChooseUs.map((w) => <li>{w}</li>)}
+        </ul>
+      </div>
+      <div>
+        <p class="eyebrow">Operational strengths</p>
+        <h2>Built for consistency at scale</h2>
+        <ul class="check-list two-up">
+          {operationalStrengths.map((o) => <li>{o}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">Key clients</p>
+      <h2>Trusted by brands across Europe and beyond</h2>
+      <div class="client-grid">
+        {keyClients.map((c) => <span class="client-chip">{c}</span>)}
+      </div>
+      <div class="market-note">
+        <h3>Market exposure</h3>
+        <p>Deep insight into regional compliance, quality expectations, and commercial dynamics — especially across the European retail landscape.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <p class="eyebrow">Get in touch</p>
+      <h2>Our Dhaka leadership team</h2>
+      <div class="team-grid">
+        {team.map((m) => (
+          <div class="team-card">
+            <h3>{m.name}</h3>
+            <p class="role">{m.role}</p>
+            <a href={`tel:${m.phone.replace(/\s+/g, "")}`}>{m.phone}</a>
+            <a href={`mailto:${m.email}`}>{m.email}</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container office-grid">
+      <div class="office-card">
+        <h3>Head Office — Bangladesh</h3>
+        <p>House 24, Road 2, Sector 9, Uttara, Dhaka 1230, Bangladesh</p>
+        <a href="https://www.trademarksourcing.com">www.trademarksourcing.com</a>
+      </div>
+      <div class="office-card">
+        <h3>USA Office</h3>
+        <p>1672 Lee, Milpitas, CA 95035, USA</p>
+        <a href="https://www.garbvalley.com">www.garbvalley.com</a>
+        <a href="mailto:info@garbvalley.com">info@garbvalley.com</a>
+        <a href="tel:+13364560255">+1 336-456-0255</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cta-band">
+    <div class="container cta-inner">
+      <h2>Beyond sourcing — we build partnerships</h2>
+      <p>We build long-term, transparent, and mutually beneficial partnerships based on trust, quality, and on-time delivery.</p>
+      <a href="/rfq" class="btn btn-primary">Request a Quote</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head {
+    background-image: linear-gradient(rgba(17,29,54,0.78), rgba(17,29,54,0.85)), url('/images/image4.jpg');
+    background-size: cover; background-position: center;
+    border-bottom: 1px solid var(--line); padding: 4.5rem 0;
+  }
+  .page-head .eyebrow { color: #cdd6ea; }
+  .page-head h1 { color: #fff; }
+  .page-head .lead { color: rgba(255,255,255,0.88); }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: start; }
+  .panel-soft { background: var(--accent-soft); border-radius: var(--radius); padding: 2rem; }
+  .panel-soft h3 { color: var(--accent-dark); }
+  .panel-soft p { color: var(--accent-dark); }
+
+  .check-list { list-style: none; padding: 0; margin: 0.5rem 0 0; }
+  .check-list li { position: relative; padding: 0.4rem 0 0.4rem 1.5rem; color: var(--ink); font-size: 0.98rem; border-bottom: 1px solid var(--line); }
+  .check-list li:last-child { border-bottom: none; }
+  .check-list li::before { content: ""; position: absolute; left: 0; top: 0.75rem; width: 9px; height: 9px; background: var(--accent); border-radius: 2px; }
+  .check-list.two-up { columns: 2; column-gap: 1.5rem; }
+  .check-list.two-up li { break-inside: avoid; }
+
+  .portfolio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 2rem; }
+  .portfolio-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; }
+  .portfolio-card h3 { color: var(--accent); font-size: 1.1rem; margin-bottom: 0.35rem; }
+  .portfolio-card p { color: var(--muted); margin: 0; font-size: 0.95rem; }
+
+  .client-grid { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+  .client-chip { background: var(--accent); color: #fff; border-radius: 999px; padding: 0.55rem 1.4rem; font-weight: 600; font-size: 0.95rem; }
+  .market-note { margin-top: 2.5rem; max-width: 60ch; }
+  .market-note h3 { color: var(--accent-dark); }
+  .market-note p { color: var(--muted); }
+
+  .pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+  .pill { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 0.4rem 0.9rem; font-size: 0.9rem; }
+
+  .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 2rem; }
+  .team-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; }
+  .team-card h3 { font-size: 1.05rem; margin-bottom: 0.2rem; }
+  .team-card .role { color: var(--accent); font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; margin: 0 0 0.6rem; }
+  .team-card a { display: block; color: var(--muted); font-size: 0.92rem; margin-bottom: 0.25rem; }
+  .team-card a:hover { color: var(--accent); }
+
+  .office-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .office-card { background: var(--bg-alt); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.75rem; }
+  .office-card h3 { color: var(--accent-dark); }
+  .office-card p { color: var(--ink); margin-bottom: 0.5rem; }
+  .office-card a { display: block; color: var(--accent); font-weight: 600; font-size: 0.95rem; margin-bottom: 0.25rem; }
+
+  .cta-band { background: var(--accent); color: #fff; }
+  .cta-inner { text-align: center; }
+  .cta-inner h2 { color: #fff; }
+  .cta-inner p { color: rgba(255,255,255,0.85); max-width: 56ch; margin: 0 auto 1.5rem; }
+  .cta-band .btn-primary { background: #fff; color: var(--accent-dark); }
+  .cta-band .btn-primary:hover { background: #f0f0f0; }
+
+  @media (max-width: 860px) {
+    .two-col, .office-grid { grid-template-columns: 1fr; }
+    .portfolio-grid, .team-grid { grid-template-columns: 1fr; }
+    .check-list.two-up { columns: 1; }
+  }
+</style>
