@@ -1,0 +1,267 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+// Services / what we build (from Garb Valley LLC profile)
+const buildAreas = [
+  { title: "Computer Vision", desc: "Object detection, tracking, segmentation, pose estimation, and OCR." },
+  { title: "Edge AI", desc: "NVIDIA Jetson (Nano, Orin, Thor), Raspberry Pi, and Qualcomm Dragonwing." },
+  { title: "Machine Learning", desc: "Classification, clustering, anomaly detection, and recommendation systems." },
+  { title: "Video Analytics", desc: "Multi-stream pipelines built with DeepStream, GStreamer, and TensorRT." },
+  { title: "Industrial AI", desc: "Defect detection, quality inspection, PPE compliance, and worker safety." },
+  { title: "Smart Surveillance", desc: "AI-powered CCTV, crowd analytics, and weapon detection." },
+  { title: "Retail Intelligence", desc: "Automated checkout, footfall analytics, and shelf monitoring." },
+  { title: "Healthcare AI", desc: "Medical imaging, X-ray and CT analysis, and diagnostic assistance." },
+  { title: "Robotics Vision", desc: "3D perception, sensor fusion, autonomous navigation, and drone vision." },
+];
+
+const techStack = [
+  { group: "Deep Learning", items: "PyTorch, TensorFlow, Keras, ONNX, JAX" },
+  { group: "Machine Learning", items: "Scikit-learn, XGBoost, LightGBM, CatBoost, Pandas, NumPy" },
+  { group: "Computer Vision", items: "OpenCV, MediaPipe, YOLO, Detectron2, SAM, Vision Transformers" },
+  { group: "Tracking & Optimization", items: "DeepSORT, ByteTrack, BOT-SORT, TensorRT" },
+  { group: "Deployment", items: "DeepStream, GStreamer, Triton Inference Server, OpenVINO, TFLite" },
+  { group: "Cloud & MLOps", items: "AWS, GCP, Azure, Docker, Kubernetes, FastAPI, Flask" },
+  { group: "Robotics", items: "ROS, ROS2, 3D Reconstruction, Visual SLAM" },
+  { group: "Languages", items: "Python, C++, CUDA" },
+];
+
+// Projects — computer vision work plus the Solar System project
+const projects = [
+  {
+    name: "Low-Cost Video Surveillance",
+    tag: "Computer Vision",
+    desc: "A low-cost video surveillance system supporting multiple cameras with custom detection requirements, built in Python.",
+    link: "https://github.com/garbvalley/videosurv",
+  },
+  {
+    name: "Kitchen Monitoring on NVIDIA Jetson AGX Thor",
+    tag: "Edge AI",
+    desc: "QSR operations intelligence running real-time computer vision on NVIDIA Jetson for kitchen and workflow monitoring.",
+    link: null,
+  },
+  {
+    name: "Automated Label Placement in Apple",
+    tag: "Industrial Vision",
+    desc: "Vision-guided automation for precise label placement, deployed on NVIDIA Jetson edge hardware.",
+    link: null,
+  },
+  {
+    name: "Solar System Explorer",
+    tag: "Simulation & Visualization",
+    desc: "An interactive, physics-inspired model of the solar system rendered in the browser. Explore the eight planets orbiting the Sun with live scale and orbital motion.",
+    link: "/solar-system",
+    featured: true,
+  },
+];
+
+// GitHub repositories (public)
+const repos = [
+  { name: "videosurv", desc: "Low-cost video surveillance system with custom multi-camera requirements.", lang: "Python" },
+  { name: "jira-github-mcp-mashuk", desc: "Jira ↔ GitHub integration via Model Context Protocol.", lang: "Python" },
+  { name: "jira-github-mcp", desc: "Jira ↔ GitHub MCP server.", lang: "Python" },
+];
+
+// Research team (from Upwork profiles under Garb Valley LLC)
+const team = [
+  {
+    name: "Muhammad I.",
+    role: "Computer Vision & ML Lead",
+    location: "Irvine, CA, USA",
+    bio: "Developer specializing in computer vision for industrial applications — camera calibration, foreground/object detection, tracking, and activity recognition combined with machine learning.",
+    skills: ["Computer Vision", "Machine Learning", "Object Detection", "Industrial Automation"],
+    link: "https://www.upwork.com/freelancers/~01d1e39b9f2dfe29b5",
+  },
+  {
+    name: "Md Faruk A.",
+    role: "Senior Computer Vision Engineer",
+    location: "Rangamati, Bangladesh",
+    bio: "7+ years delivering enterprise-grade computer vision, Edge AI, and deep learning. Builds and optimizes production systems across edge devices, cloud, and agentic AI pipelines. Top Rated on Upwork.",
+    skills: ["NVIDIA Jetson", "YOLO", "TensorRT", "C++", "Object Tracking", "AI Agents"],
+    link: "https://www.upwork.com/freelancers/~013dcbadb60f6bba26",
+  },
+  {
+    name: "Research Engineer",
+    role: "Computer Vision Researcher",
+    location: "—",
+    bio: "Profile details are private on Upwork. Add name, location, and bio here once available.",
+    skills: ["Computer Vision", "Deep Learning"],
+    link: "https://www.upwork.com/freelancers/~011d9458c376b7ae35",
+  },
+];
+---
+<BaseLayout
+  title="Garb Valley Tech — Computer Vision & Edge AI"
+  description="Garb Valley Tech builds high-performance computer vision, Edge AI, and machine learning solutions for demanding physical industries."
+>
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow">Garb Valley Tech</p>
+      <h1>High-performance computer vision for the physical world</h1>
+      <p class="lead">Based in Silicon Valley, Garb Valley LLC brings enterprise computer vision, Edge AI, and machine learning to the world's most demanding physical industries — from data collection and annotation to model training, optimization, and deployment.</p>
+      <div class="hero-actions">
+        <a href="/solar-system" class="btn btn-primary">Explore the Solar System demo</a>
+        <a href="https://github.com/garbvalley" class="btn btn-ghost">View our GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">What we build</p>
+      <h2>End-to-end computer vision &amp; AI</h2>
+      <p class="lead">We handle the full pipeline — from idea to working product, from prototype to real-time edge deployment, and complete systems with backends, dashboards, and ongoing support.</p>
+      <div class="build-grid">
+        {buildAreas.map((b) => (
+          <div class="build-card">
+            <h3>{b.title}</h3>
+            <p>{b.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <p class="eyebrow">Technology stack</p>
+      <h2>The tools behind our systems</h2>
+      <div class="stack-grid">
+        {techStack.map((t) => (
+          <div class="stack-row">
+            <h4>{t.group}</h4>
+            <p>{t.items}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">Projects</p>
+      <h2>Selected work</h2>
+      <div class="project-grid">
+        {projects.map((p) => (
+          <article class:list={["project-card", { featured: p.featured }]}>
+            <span class="project-tag">{p.tag}</span>
+            <h3>{p.name}</h3>
+            <p>{p.desc}</p>
+            {p.link && (
+              <a href={p.link} class="project-link">
+                {p.link.startsWith("http") ? "View on GitHub →" : "Open the demo →"}
+              </a>
+            )}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <p class="eyebrow">Open source</p>
+      <h2>On GitHub</h2>
+      <div class="repo-grid">
+        {repos.map((r) => (
+          <a class="repo-card" href={`https://github.com/garbvalley/${r.name}`}>
+            <h3>{r.name}</h3>
+            <p>{r.desc}</p>
+            <span class="repo-lang">{r.lang}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">Research team</p>
+      <h2>The people behind the work</h2>
+      <div class="team-grid">
+        {team.map((m) => (
+          <div class="team-card">
+            <h3>{m.name}</h3>
+            <p class="role">{m.role}</p>
+            <p class="loc">{m.location}</p>
+            <p class="bio">{m.bio}</p>
+            <div class="pills">
+              {m.skills.map((s) => <span class="pill">{s}</span>)}
+            </div>
+            <a href={m.link} class="profile-link">View profile →</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section cta-band">
+    <div class="container cta-inner">
+      <h2>Have a computer vision problem to solve?</h2>
+      <p>Tell us what you're trying to build — from a zero-to-one prototype to a full production system on the edge.</p>
+      <a href="/contact" class="btn btn-primary">Get in touch</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head {
+    background-image: linear-gradient(rgba(17,29,54,0.82), rgba(17,29,54,0.9)), url('/images/image3.jpg');
+    background-size: cover; background-position: center;
+    border-bottom: 1px solid var(--line); padding: 4.5rem 0;
+  }
+  .page-head .eyebrow { color: #cdd6ea; }
+  .page-head h1 { color: #fff; }
+  .page-head .lead { color: rgba(255,255,255,0.9); }
+  .hero-actions { display: flex; gap: 0.85rem; margin-top: 1.5rem; flex-wrap: wrap; }
+  .page-head .btn-ghost { color: #fff; border-color: rgba(255,255,255,0.6); }
+  .page-head .btn-ghost:hover { background: rgba(255,255,255,0.12); }
+
+  .build-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 2rem; }
+  .build-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; }
+  .build-card h3 { color: var(--accent); font-size: 1.1rem; }
+  .build-card p { color: var(--muted); margin: 0.35rem 0 0; font-size: 0.95rem; }
+
+  .stack-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 2rem; }
+  .stack-row { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.4rem; }
+  .stack-row h4 { color: var(--accent-dark); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 0.3rem; }
+  .stack-row p { color: var(--ink); margin: 0; font-size: 0.95rem; }
+
+  .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; margin-top: 2rem; }
+  .project-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.75rem; display: flex; flex-direction: column; }
+  .project-card.featured { border-color: var(--accent); box-shadow: 0 10px 30px rgba(27,42,74,0.12); grid-column: 1 / -1; background: linear-gradient(135deg, #fff 0%, var(--accent-soft) 100%); }
+  .project-tag { align-self: flex-start; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 0.25rem 0.7rem; }
+  .project-card h3 { margin: 0.75rem 0 0.35rem; font-size: 1.2rem; }
+  .project-card p { color: var(--muted); margin: 0; font-size: 0.95rem; }
+  .project-link { margin-top: 0.9rem; color: var(--accent); font-weight: 600; font-size: 0.95rem; }
+
+  .repo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 2rem; }
+  .repo-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; display: block; }
+  .repo-card:hover { border-color: var(--accent); }
+  .repo-card h3 { color: var(--accent); font-size: 1.05rem; font-family: ui-monospace, Menlo, Consolas, monospace; }
+  .repo-card p { color: var(--muted); margin: 0.4rem 0 0.9rem; font-size: 0.9rem; }
+  .repo-lang { font-size: 0.8rem; color: var(--ink); display: inline-flex; align-items: center; gap: 0.4rem; }
+  .repo-lang::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); display: inline-block; }
+
+  .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 2rem; }
+  .team-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.75rem; display: flex; flex-direction: column; }
+  .team-card h3 { font-size: 1.1rem; margin-bottom: 0.15rem; }
+  .team-card .role { color: var(--accent); font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; margin: 0; }
+  .team-card .loc { color: var(--muted); font-size: 0.85rem; margin: 0.2rem 0 0.75rem; }
+  .team-card .bio { color: var(--muted); font-size: 0.92rem; margin: 0 0 1rem; }
+  .pills { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+  .pill { background: var(--bg-alt); border: 1px solid var(--line); border-radius: 999px; padding: 0.3rem 0.75rem; font-size: 0.78rem; }
+  .profile-link { margin-top: auto; color: var(--accent); font-weight: 600; font-size: 0.9rem; }
+
+  .cta-band { background: var(--accent); color: #fff; }
+  .cta-inner { text-align: center; }
+  .cta-inner h2 { color: #fff; }
+  .cta-inner p { color: rgba(255,255,255,0.85); max-width: 54ch; margin: 0 auto 1.5rem; }
+  .cta-band .btn-primary { background: #fff; color: var(--accent-dark); }
+  .cta-band .btn-primary:hover { background: #f0f0f0; }
+
+  @media (max-width: 860px) {
+    .build-grid, .repo-grid, .team-grid { grid-template-columns: 1fr; }
+    .stack-grid, .project-grid { grid-template-columns: 1fr; }
+    .project-card.featured { grid-column: auto; }
+  }
+</style>
