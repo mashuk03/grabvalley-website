@@ -1,224 +1,208 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 
-// Planet data: size (px), orbit radius (px), orbital period (s for one lap in the demo), color, facts
-const planets = [
-  { name: "Mercury", size: 10, orbit: 70,  period: 8,   color: "#b1a695", day: "88 days",  fact: "Smallest planet; closest to the Sun." },
-  { name: "Venus",   size: 16, orbit: 100, period: 14,  color: "#e8cda0", day: "225 days", fact: "Hottest planet due to a thick CO₂ atmosphere." },
-  { name: "Earth",   size: 17, orbit: 135, period: 20,  color: "#4b86c9", day: "365 days", fact: "The only known planet with life." },
-  { name: "Mars",    size: 13, orbit: 170, period: 30,  color: "#c1502e", day: "687 days", fact: "The Red Planet, home to the tallest volcano." },
-  { name: "Jupiter", size: 34, orbit: 220, period: 48,  color: "#c9a26b", day: "12 years", fact: "Largest planet; famous Great Red Spot storm." },
-  { name: "Saturn",  size: 30, orbit: 275, period: 70,  color: "#d8c58f", day: "29 years", ring: true, fact: "Known for its spectacular ring system." },
-  { name: "Uranus",  size: 22, orbit: 320, period: 95,  color: "#8fd3d8", day: "84 years", fact: "An ice giant that rotates on its side." },
-  { name: "Neptune", size: 21, orbit: 365, period: 120, color: "#3f6fd1", day: "165 years", fact: "The windiest planet, with supersonic storms." },
+// Three solar energy focus areas
+const systems = [
+  {
+    id: "irrigation",
+    tag: "Agriculture · Bangladesh",
+    title: "Solar-Based Irrigation System",
+    lead: "Solar-powered water pumping for Bangladeshi farmland — cutting diesel costs and extending irrigation to off-grid fields.",
+    body: "Bangladesh relies heavily on groundwater irrigation, where millions of pumps still run on diesel or strain an overloaded rural grid. A solar-based irrigation system replaces that fuel with photovoltaic power, driving surface and submersible pumps directly from the sun. It is well suited to the country's high solar irradiance, flat delta farmland, and the Boro (dry-season) rice cycle when water demand peaks and sunshine is abundant.",
+    features: [
+      "PV array sized to the pump's daily water requirement and seasonal demand",
+      "Solar pump inverter / VFD with maximum power point tracking (MPPT)",
+      "Surface or submersible pumps for shallow and deep tube wells",
+      "Dry-run and overload protection to safeguard the pump",
+      "Optional water storage tank to decouple pumping from irrigation timing",
+      "Remote monitoring of flow, water level, and energy via GSM/IoT",
+    ],
+    impact: [
+      { v: "0 L", l: "Diesel per season for a converted pump" },
+      { v: "20–25 yr", l: "Typical PV panel service life" },
+      { v: "Dry season", l: "Peak sun matches peak Boro demand" },
+    ],
+  },
+  {
+    id: "bms",
+    tag: "Energy Storage",
+    title: "Battery Management System for Solar",
+    lead: "A smart BMS that keeps solar battery banks safe, balanced, and long-lived across daily charge and discharge cycles.",
+    body: "Solar installations store daytime energy in battery banks for use at night or during cloud cover. A Battery Management System (BMS) is the electronics and firmware that protect those cells, monitoring voltage, current, and temperature, balancing cells, and estimating state of charge and health. A well-designed BMS prevents overcharge, deep discharge, and thermal runaway, which directly determines battery lifespan and safety.",
+    features: [
+      "Per-cell voltage monitoring with active or passive balancing",
+      "Charge/discharge current limiting and short-circuit protection",
+      "Over-voltage, under-voltage, over-current, and over-temperature cutoffs",
+      "State of Charge (SoC) and State of Health (SoH) estimation",
+      "Support for Li-ion, LiFePO₄, and lead-acid chemistries",
+      "Data logging and remote telemetry for fleet or site monitoring",
+    ],
+    impact: [
+      { v: "+Lifespan", l: "Balancing extends usable battery life" },
+      { v: "Safety", l: "Guards against overcharge & thermal runaway" },
+      { v: "SoC/SoH", l: "Accurate charge and health estimation" },
+    ],
+  },
+  {
+    id: "charging",
+    tag: "Power Electronics",
+    title: "Solar-Based Charging System",
+    lead: "MPPT solar charge controllers and charging stations for batteries, EVs, and devices, powered directly by the sun.",
+    body: "A solar-based charging system converts PV output into a stable, regulated charge for its target — a home battery bank, an electric vehicle or e-rickshaw, or portable devices. At its core is an MPPT charge controller that continuously extracts the maximum available power from the panels and adapts to changing sunlight, delivering the correct voltage and current profile for each battery chemistry.",
+    features: [
+      "MPPT charge control for maximum harvest in variable sunlight",
+      "Multi-stage charging (bulk, absorption, float) tuned per chemistry",
+      "EV / e-rickshaw and portable device charging support",
+      "Grid or generator hybrid fallback for cloudy periods",
+      "Reverse-current, overload, and temperature protection",
+      "Energy dashboard for harvest, charge, and usage analytics",
+    ],
+    impact: [
+      { v: "MPPT", l: "Up to ~30% more yield vs. PWM control" },
+      { v: "Hybrid", l: "Solar-first with grid/generator backup" },
+      { v: "Multi-load", l: "Batteries, EVs, and devices" },
+    ],
+  },
 ];
 ---
 <BaseLayout
-  title="Solar System Explorer — Garb Valley Tech"
-  description="An interactive solar system visualization built by Garb Valley Tech, showing the eight planets orbiting the Sun."
+  title="Solar Energy Systems — Garb Valley Tech"
+  description="Solar-based irrigation for Bangladesh, battery management systems for solar, and solar-based charging systems engineered by Garb Valley Tech."
 >
-  <section class="ss-head">
+  <section class="solar-head">
     <div class="container">
-      <p class="eyebrow">Garb Valley Tech · Project</p>
-      <h1>Solar System Explorer</h1>
-      <p class="lead">An interactive model of the eight planets orbiting the Sun. Orbits are animated and distances are compressed for display. Hover or tap a planet for a quick fact. Use the controls to pause or change speed.</p>
+      <p class="eyebrow">Garb Valley Tech · Clean Energy</p>
+      <h1>Solar Energy Systems</h1>
+      <p class="lead">We design and build practical solar power systems for real-world conditions — from off-grid farm irrigation in Bangladesh to intelligent battery management and solar charging for storage, vehicles, and devices.</p>
+      <div class="head-links">
+        <a href="#irrigation" class="chip">Solar Irrigation</a>
+        <a href="#bms" class="chip">Battery Management</a>
+        <a href="#charging" class="chip">Solar Charging</a>
+      </div>
       <a href="/garb-valley-tech" class="back-link">← Back to Garb Valley Tech</a>
     </div>
   </section>
 
-  <section class="ss-stage-wrap">
-    <div class="ss-controls">
-      <button id="toggle" class="ctrl" aria-pressed="true">⏸ Pause</button>
-      <label class="speed">
-        Speed
-        <input id="speed" type="range" min="0.25" max="3" step="0.25" value="1" />
-        <span id="speedval">1×</span>
-      </label>
-    </div>
+  {systems.map((s, idx) => (
+    <section id={s.id} class:list={["section", "sys", { alt: idx % 2 === 1 }]}>
+      <div class="container">
+        <p class="eyebrow">{s.tag}</p>
+        <h2>{s.title}</h2>
+        <p class="sys-lead">{s.lead}</p>
 
-    <div class="ss-stage" id="stage">
-      <div class="sun" title="The Sun"><span>☉</span></div>
-      {planets.map((p) => (
-        <div
-          class="orbit"
-          style={`width:${p.orbit * 2}px; height:${p.orbit * 2}px; margin-left:${-p.orbit}px; margin-top:${-p.orbit}px;`}
-        >
-          <div
-            class="spin"
-            style={`animation-duration:${p.period}s;`}
-            data-period={p.period}
-          >
-            <div
-              class:list={["planet", { ringed: p.ring }]}
-              style={`width:${p.size}px; height:${p.size}px; background:${p.color}; transform: translate(${p.orbit}px, -50%);`}
-              tabindex="0"
-              data-name={p.name}
-              data-fact={p.fact}
-              data-day={`Orbital period: ${p.day}`}
-            >
-              <span class="label">{p.name}</span>
+        <div class="impact-row">
+          {s.impact.map((m) => (
+            <div class="impact">
+              <span class="impact-v">{m.v}</span>
+              <span class="impact-l">{m.l}</span>
             </div>
+          ))}
+        </div>
+
+        <div class="sys-grid">
+          <div class="sys-body">
+            <p>{s.body}</p>
+          </div>
+          <div class="sys-features">
+            <h3>Key components</h3>
+            <ul>
+              {s.features.map((f) => <li>{f}</li>)}
+            </ul>
           </div>
         </div>
-      ))}
-    </div>
+      </div>
+    </section>
+  ))}
 
-    <div class="ss-tip" id="tip">
-      <strong id="tip-name">Pick a planet</strong>
-      <span id="tip-day"></span>
-      <p id="tip-fact">Hover over or focus a planet to learn about it.</p>
+  <section class="section why">
+    <div class="container">
+      <p class="eyebrow">Why solar for Bangladesh</p>
+      <h2>Built for high-sun, grid-constrained regions</h2>
+      <div class="why-grid">
+        <div class="why-card">
+          <h3>Abundant sunlight</h3>
+          <p>Bangladesh receives strong year-round solar irradiance, with the dry Boro season offering peak sun exactly when irrigation demand is highest.</p>
+        </div>
+        <div class="why-card">
+          <h3>Fuel &amp; grid savings</h3>
+          <p>Replacing diesel pumps and easing rural grid load cuts running costs and emissions while reaching fields the grid never will.</p>
+        </div>
+        <div class="why-card">
+          <h3>Reliable storage</h3>
+          <p>Smart battery management keeps stored solar energy safe and long-lived, so power is available after sunset and through cloudy spells.</p>
+        </div>
+        <div class="why-card">
+          <h3>Flexible charging</h3>
+          <p>MPPT charging adapts to changing sunlight to power batteries, e-rickshaws, EVs, and devices efficiently from a single solar source.</p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container">
-      <p class="eyebrow">The planets</p>
-      <h2>Eight worlds, one star</h2>
-      <div class="facts-grid">
-        {planets.map((p) => (
-          <div class="fact-card">
-            <span class="dot" style={`background:${p.color}`}></span>
-            <div>
-              <h3>{p.name}</h3>
-              <p class="muted">Orbital period: {p.day}</p>
-              <p>{p.fact}</p>
-            </div>
-          </div>
-        ))}
-      </div>
-      <p class="note">Note: planet sizes and orbital distances are not to true scale — they are compressed so the whole system fits on screen. Orbital speeds are relative, with inner planets completing laps faster than outer ones, matching real-world ordering.</p>
+  <section class="section cta-band">
+    <div class="container cta-inner">
+      <h2>Planning a solar project?</h2>
+      <p>Whether it's irrigating off-grid farmland, managing a battery bank, or building a solar charging station — tell us what you need.</p>
+      <a href="/contact" class="btn btn-primary">Get in touch</a>
     </div>
   </section>
 </BaseLayout>
 
-<script>
-  const stage = document.getElementById("stage");
-  const toggle = document.getElementById("toggle");
-  const speed = document.getElementById("speed");
-  const speedval = document.getElementById("speedval");
-  const spins = Array.from(document.querySelectorAll(".spin"));
-  const tipName = document.getElementById("tip-name");
-  const tipFact = document.getElementById("tip-fact");
-  const tipDay = document.getElementById("tip-day");
-
-  let running = true;
-  let rate = 1;
-
-  function applyRate() {
-    spins.forEach((el) => {
-      const base = parseFloat(el.dataset.period);
-      el.style.animationDuration = (base / rate) + "s";
-    });
-  }
-
-  toggle.addEventListener("click", () => {
-    running = !running;
-    stage.classList.toggle("paused", !running);
-    toggle.textContent = running ? "⏸ Pause" : "▶ Play";
-    toggle.setAttribute("aria-pressed", String(running));
-  });
-
-  speed.addEventListener("input", () => {
-    rate = parseFloat(speed.value);
-    speedval.textContent = rate + "×";
-    applyRate();
-  });
-
-  document.querySelectorAll(".planet").forEach((p) => {
-    const show = () => {
-      tipName.textContent = p.dataset.name;
-      tipFact.textContent = p.dataset.fact;
-      tipDay.textContent = p.dataset.day;
-    };
-    p.addEventListener("mouseenter", show);
-    p.addEventListener("focus", show);
-    p.addEventListener("click", show);
-  });
-
-  applyRate();
-</script>
-
 <style>
-  .ss-head { background: radial-gradient(circle at 20% 20%, #1b2a4a 0%, #0a1024 70%); color: #fff; padding: 4rem 0 3rem; }
-  .ss-head .eyebrow { color: #8fa5d6; }
-  .ss-head h1 { color: #fff; }
-  .ss-head .lead { color: rgba(255,255,255,0.82); }
-  .back-link { display: inline-block; margin-top: 1rem; color: #aec2ff; font-weight: 600; }
-
-  .ss-stage-wrap { background: radial-gradient(circle at 50% 40%, #0b1230 0%, #05070f 80%); padding: 2rem 1rem 3rem; position: relative; overflow: hidden; }
-  .ss-stage-wrap::before {
-    content: ""; position: absolute; inset: 0;
-    background-image:
-      radial-gradient(1px 1px at 20% 30%, #fff, transparent),
-      radial-gradient(1px 1px at 60% 70%, #fff, transparent),
-      radial-gradient(1px 1px at 80% 20%, #cdd6ea, transparent),
-      radial-gradient(1px 1px at 35% 80%, #fff, transparent),
-      radial-gradient(1px 1px at 90% 60%, #fff, transparent);
-    background-size: 220px 220px, 180px 180px, 300px 300px, 250px 250px, 200px 200px;
-    opacity: 0.5; pointer-events: none;
+  .solar-head {
+    background: linear-gradient(135deg, #0b3d2e 0%, #14532d 45%, #1b2a4a 100%);
+    color: #fff; padding: 4.5rem 0 3.5rem; position: relative; overflow: hidden;
   }
-
-  .ss-controls { position: relative; z-index: 2; display: flex; gap: 1.25rem; align-items: center; justify-content: center; flex-wrap: wrap; margin-bottom: 1.5rem; }
-  .ctrl { background: #1b2a4a; color: #fff; border: 1px solid #35508a; border-radius: 999px; padding: 0.5rem 1.1rem; font-weight: 600; cursor: pointer; }
-  .ctrl:hover { background: #243862; }
-  .speed { color: #cdd6ea; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 0.6rem; }
-  .speed input { accent-color: #4b86c9; }
-
-  .ss-stage {
-    position: relative; width: 760px; height: 760px; max-width: 100%;
-    margin: 0 auto; display: grid; place-items: center;
+  .solar-head::after {
+    content: ""; position: absolute; right: -80px; top: -80px; width: 260px; height: 260px;
+    border-radius: 50%; background: radial-gradient(circle at 50% 50%, #ffe08a, #ffb627 55%, rgba(255,182,39,0) 72%);
+    opacity: 0.85; pointer-events: none;
   }
-  @media (max-width: 820px) { .ss-stage { transform: scale(0.62); transform-origin: top center; height: 480px; } }
-  @media (max-width: 520px) { .ss-stage { transform: scale(0.42); height: 330px; } }
+  .solar-head .eyebrow { color: #ffd877; }
+  .solar-head h1 { color: #fff; position: relative; z-index: 1; }
+  .solar-head .lead { color: rgba(255,255,255,0.9); position: relative; z-index: 1; }
+  .head-links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; position: relative; z-index: 1; }
+  .chip { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.3); color: #fff; border-radius: 999px; padding: 0.45rem 1rem; font-weight: 600; font-size: 0.9rem; }
+  .chip:hover { background: rgba(255,255,255,0.22); }
+  .back-link { display: inline-block; margin-top: 1.25rem; color: #ffe08a; font-weight: 600; position: relative; z-index: 1; }
 
-  .sun {
-    position: absolute; z-index: 3; width: 54px; height: 54px; border-radius: 50%;
-    background: radial-gradient(circle at 50% 50%, #fff3b0, #ffcf33 45%, #ff9b21 80%);
-    box-shadow: 0 0 30px 10px rgba(255,180,60,0.6), 0 0 60px 20px rgba(255,140,40,0.35);
-    display: grid; place-items: center; color: #8a4b00; font-size: 1.4rem;
+  .sys.alt { background: var(--bg-alt); }
+  .sys-lead { font-size: 1.15rem; color: var(--muted); max-width: 65ch; }
+
+  .impact-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.5rem 0 2rem; max-width: 720px; }
+  .impact { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem; text-align: center; }
+  .sys.alt .impact { background: #fff; }
+  .impact-v { display: block; font-size: 1.5rem; font-weight: 700; color: #15803d; }
+  .impact-l { display: block; color: var(--muted); font-size: 0.85rem; margin-top: 0.25rem; }
+
+  .sys-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+  .sys-body p { font-size: 1.02rem; color: var(--ink); }
+  .sys-features { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem 1.75rem; }
+  .sys.alt .sys-features { background: #fff; }
+  .sys-features h3 { color: var(--accent-dark); font-size: 1.05rem; margin-bottom: 0.75rem; }
+  .sys-features ul { margin: 0; padding: 0; list-style: none; }
+  .sys-features li { position: relative; padding: 0.4rem 0 0.4rem 1.6rem; border-bottom: 1px solid var(--line); font-size: 0.95rem; color: var(--ink); }
+  .sys-features li:last-child { border-bottom: none; }
+  .sys-features li::before { content: ""; position: absolute; left: 0; top: 0.75rem; width: 9px; height: 9px; border-radius: 2px; background: #f5a623; }
+
+  .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin-top: 2rem; }
+  .why-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; }
+  .why-card h3 { font-size: 1.05rem; color: var(--accent); }
+  .why-card p { color: var(--muted); margin: 0.3rem 0 0; font-size: 0.93rem; }
+
+  .cta-band { background: var(--accent); color: #fff; }
+  .cta-inner { text-align: center; }
+  .cta-inner h2 { color: #fff; }
+  .cta-inner p { color: rgba(255,255,255,0.85); max-width: 56ch; margin: 0 auto 1.5rem; }
+  .cta-band .btn-primary { background: #fff; color: var(--accent-dark); }
+  .cta-band .btn-primary:hover { background: #f0f0f0; }
+
+  @media (max-width: 860px) {
+    .sys-grid { grid-template-columns: 1fr; }
+    .impact-row { grid-template-columns: 1fr; max-width: none; }
+    .why-grid { grid-template-columns: 1fr 1fr; }
   }
-
-  .orbit {
-    position: absolute; top: 50%; left: 50%;
-    border: 1px solid rgba(255,255,255,0.12); border-radius: 50%;
+  @media (max-width: 560px) {
+    .why-grid { grid-template-columns: 1fr; }
   }
-  .spin { position: absolute; inset: 0; animation: orbit linear infinite; }
-  .ss-stage.paused .spin { animation-play-state: paused; }
-
-  .planet {
-    position: absolute; top: 50%; left: 0; border-radius: 50%;
-    box-shadow: inset -3px -3px 6px rgba(0,0,0,0.45); cursor: pointer; outline: none;
-  }
-  .planet:focus { box-shadow: inset -3px -3px 6px rgba(0,0,0,0.45), 0 0 0 3px #4b86c9; }
-  .planet .label {
-    position: absolute; left: 50%; top: -1.5em; transform: translateX(-50%);
-    font-size: 10px; color: #cdd6ea; white-space: nowrap; opacity: 0; transition: opacity 0.15s;
-  }
-  .planet:hover .label, .planet:focus .label { opacity: 1; }
-  .planet.ringed::after {
-    content: ""; position: absolute; top: 50%; left: 50%;
-    width: 220%; height: 60%; transform: translate(-50%, -50%) rotate(-18deg);
-    border: 3px solid rgba(216,197,143,0.65); border-radius: 50%;
-  }
-
-  @keyframes orbit { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-  /* Counter-rotate planet so it stays upright is unnecessary for circles; labels handled separately */
-
-  .ss-tip {
-    position: relative; z-index: 2; max-width: 420px; margin: 1.5rem auto 0; text-align: center;
-    background: rgba(13,20,46,0.72); border: 1px solid #2a3c66; border-radius: 12px; padding: 1rem 1.25rem; color: #e7ecf6;
-  }
-  .ss-tip strong { display: block; font-size: 1.1rem; }
-  .ss-tip #tip-day { color: #8fa5d6; font-size: 0.85rem; }
-  .ss-tip p { margin: 0.4rem 0 0; color: rgba(231,236,246,0.8); font-size: 0.92rem; }
-
-  .facts-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 2rem; }
-  .fact-card { display: flex; gap: 0.9rem; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem; }
-  .fact-card .dot { flex: 0 0 auto; width: 20px; height: 20px; border-radius: 50%; margin-top: 0.2rem; box-shadow: inset -2px -2px 4px rgba(0,0,0,0.4); }
-  .fact-card h3 { margin: 0 0 0.1rem; font-size: 1.05rem; }
-  .fact-card .muted { color: var(--muted); font-size: 0.82rem; margin: 0 0 0.3rem; }
-  .fact-card p { margin: 0; font-size: 0.92rem; color: var(--ink); }
-  .note { margin-top: 1.5rem; color: var(--muted); font-size: 0.85rem; max-width: 70ch; }
-
-  @media (max-width: 640px) { .facts-grid { grid-template-columns: 1fr; } }
 </style>
