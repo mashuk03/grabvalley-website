@@ -81,11 +81,38 @@ const team = [
   },
   {
     name: "Research Engineer",
-    role: "Computer Vision Researcher",
-    location: "—",
-    bio: "Profile details are private on Upwork. Add name, location, and bio here once available.",
-    skills: ["Computer Vision", "Deep Learning"],
+    role: "Computer Vision Researcher | Embedded AI | MCP Servers | AI Agents",
+    location: "Rate: $20.00/hr · More than 30 hrs/week · English: Fluent",
+    bio: "Computer Vision Researcher and Embedded AI Engineer specializing in object detection, autonomous driving, and edge AI. Expertise in YOLO, PyTorch, OpenCV, and lightweight model optimization for embedded devices, with real-time object detection and distance estimation systems for UAV and autonomous driving. Also builds AI-agent applications using MCP Servers, Claude, Kiro, and modern LLM workflows.",
+    skills: ["YOLO", "PyTorch", "OpenCV", "Edge AI", "Object Detection", "MCP Servers", "AI Agents"],
     link: "https://www.upwork.com/freelancers/~011d9458c376b7ae35",
+    services: [
+      "Computer Vision Solutions",
+      "YOLO Training and Optimization",
+      "Object Detection and Tracking",
+      "Autonomous Driving Perception Systems",
+      "Embedded AI and Edge Deployment",
+      "MCP Server and AI Agent Development",
+      "PyTorch and OpenCV Development",
+      "AI Research and Prototyping",
+    ],
+    education: [
+      { school: "Universiti Malaya", degree: "Master of Engineering (MEng), Artificial Intelligence", years: "2023–2026" },
+      { school: "Jashore University of Science and Technology", degree: "Bachelor of Engineering (BEng), Electrical Engineering", years: "2017–2022" },
+    ],
+    experience: [
+      {
+        role: "Graduate Research Assistant — CISET, Universiti Malaya (UM)",
+        period: "Nov 2023 – Feb 2026",
+        detail: "Developed lightweight YOLO-based object detection models for embedded and edge AI, optimized for real-time vehicle, pedestrian, and UAV detection on NVIDIA Jetson Nano. Built an autonomous-driving perception system combining YOLO26 detection with lightweight distance estimation, trained on the Waymo Open Dataset. Conducted benchmarking, ablation studies, and performance optimization, and published research in computer vision and intelligent transportation systems.",
+      },
+      {
+        role: "Presenter & Author — INTRAC 2026 Conference Paper",
+        period: "2026",
+        detail: "Authored \"EdgeLite-YOLOv8n: An Efficient YOLOv8n Model for Real-Time Vehicle Detection in UAV Imagery on Embedded Platforms.\" Integrated MobileGhost and C2 modules to improve accuracy while reducing complexity; trained on VEDAI and UA-DETRAC using PyTorch, OpenCV, RTX A2000, and Jetson Nano, achieving 57.8% mAP@0.5 and 19.6 FPS on Jetson Nano.",
+      },
+    ],
+    portfolio: "Monocular Distance Estimation and Object Detection Using YOLO26",
   },
 ];
 ---
@@ -179,7 +206,7 @@ const team = [
       <h2>The people behind the work</h2>
       <div class="team-grid">
         {team.map((m) => (
-          <div class="team-card">
+          <div class:list={["team-card", { detailed: m.experience }]}>
             <h3>{m.name}</h3>
             <p class="role">{m.role}</p>
             <p class="loc">{m.location}</p>
@@ -187,6 +214,49 @@ const team = [
             <div class="pills">
               {m.skills.map((s) => <span class="pill">{s}</span>)}
             </div>
+
+            {m.services && (
+              <div class="cv-block">
+                <h4>Services</h4>
+                <ul class="cv-list">
+                  {m.services.map((s) => <li>{s}</li>)}
+                </ul>
+              </div>
+            )}
+
+            {m.education && (
+              <div class="cv-block">
+                <h4>Education</h4>
+                {m.education.map((e) => (
+                  <div class="cv-item">
+                    <strong>{e.school}</strong>
+                    <span>{e.degree}</span>
+                    <span class="cv-years">{e.years}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {m.experience && (
+              <div class="cv-block">
+                <h4>Experience</h4>
+                {m.experience.map((x) => (
+                  <div class="cv-item">
+                    <strong>{x.role}</strong>
+                    <span class="cv-years">{x.period}</span>
+                    <p class="cv-detail">{x.detail}</p>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {m.portfolio && (
+              <div class="cv-block">
+                <h4>Portfolio</h4>
+                <p class="cv-detail">{m.portfolio}</p>
+              </div>
+            )}
+
             <a href={m.link} class="profile-link">View profile →</a>
           </div>
         ))}
@@ -251,6 +321,18 @@ const team = [
   .pills { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
   .pill { background: var(--bg-alt); border: 1px solid var(--line); border-radius: 999px; padding: 0.3rem 0.75rem; font-size: 0.78rem; }
   .profile-link { margin-top: auto; color: var(--accent); font-weight: 600; font-size: 0.9rem; }
+
+  .team-card.detailed { grid-column: 1 / -1; }
+  .cv-block { margin-top: 1rem; border-top: 1px solid var(--line); padding-top: 0.9rem; }
+  .cv-block h4 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 0 0.5rem; }
+  .cv-list { margin: 0; padding-left: 1.1rem; columns: 2; column-gap: 1.5rem; }
+  .cv-list li { color: var(--ink); font-size: 0.9rem; margin-bottom: 0.3rem; break-inside: avoid; }
+  .cv-item { margin-bottom: 0.75rem; }
+  .cv-item strong { display: block; font-size: 0.95rem; color: var(--ink); }
+  .cv-item span { display: block; color: var(--muted); font-size: 0.88rem; }
+  .cv-item .cv-years { color: var(--accent); font-weight: 600; font-size: 0.82rem; }
+  .cv-detail { margin: 0.35rem 0 0; color: var(--muted); font-size: 0.9rem; line-height: 1.55; }
+  @media (max-width: 640px) { .cv-list { columns: 1; } }
 
   .cta-band { background: var(--accent); color: #fff; }
   .cta-inner { text-align: center; }
